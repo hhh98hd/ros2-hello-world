@@ -1,3 +1,6 @@
+#ifndef PUBLISHER_H
+#define PUBLISHER_H
+
 #include <chrono>
 
 #include "rclcpp/node.hpp"
@@ -14,3 +17,5 @@ private:
     rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;
     rclcpp::TimerBase::SharedPtr timer_;
 };
+
+#endif // PUBLISHER_H

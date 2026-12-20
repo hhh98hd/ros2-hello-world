@@ -1,6 +1,5 @@
 #include <chrono>
 
-#include "rclcpp/node.hpp"
 #include "rclcpp/executors.hpp"
 
 #include "pub_sub/publisher.h"
