@@ -1,0 +1,8 @@
+<launch>
+    <node pkg="pub_sub" exec="publisher" name="sender">
+        <remap from="/topic" to="/chatter"/>
+    </node>
+    <node pkg="pub_sub" exec="subscriber" name="receiver">
+        <remap from="/topic" to="/chatter"/>
+    </node>
+</launch>

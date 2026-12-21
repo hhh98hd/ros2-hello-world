@@ -5,7 +5,7 @@
 int main(int argc, char *argv[])
 {
     rclcpp::init(argc, argv);
-    auto node = std::make_shared<SubscriberNode>("subscriber", "chatter");
+    auto node = std::make_shared<SubscriberNode>("subscriber", "topic");
     rclcpp::spin(node);
     rclcpp::shutdown();
 
