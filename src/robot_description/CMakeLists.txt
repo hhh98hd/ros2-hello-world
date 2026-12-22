@@ -6,9 +6,40 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 endif()
 
 find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
+find_package(rclcpp REQUIRED)
+
+set(STATE_INCLUDE_DIR
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
+
+add_executable(state_publisher src/statePublisher.cpp)
+ament_target_dependencies(state_publisher
+  geometry_msgs
+  sensor_msgs
+  tf2_ros
+  tf2_geometry_msgs
+  rclcpp
+)
+
+target_sources(state_publisher PRIVATE
+  src/statePublisherImpl.cpp
+)
+
+target_include_directories(state_publisher PRIVATE ${STATE_INCLUDE_DIR})
 
 install(DIRECTORY urdf
   DESTINATION share/${PROJECT_NAME}
+)
+
+install(TARGETS
+  state_publisher
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 if(BUILD_TESTING)

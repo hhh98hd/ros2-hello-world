@@ -1,253 +1,212 @@
-<?xml version="1.0"?>
-<robot name="visual">
-
-  <material name="blue">
-    <color rgba="0 0 0.8 1"/>
-  </material>
-  <material name="black">
-    <color rgba="0 0 0 1"/>
-  </material>
-  <material name="white">
-    <color rgba="1 1 1 1"/>
-  </material>
-
-  <link name="base_link">
+<robot name="r2d2">
+  <link name="axis">
     <visual>
+      <origin xyz="0 0 0" rpy="1.57 0 0" />
       <geometry>
-        <cylinder length="0.6" radius="0.2"/>
+        <cylinder radius="0.01" length=".5" />
       </geometry>
-      <material name="blue"/>
+      <material name="gray">
+        <color rgba=".2 .2 .2 1" />
+      </material>
     </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57 0 0" />
+      <geometry>
+        <cylinder radius="0.01" length=".5" />
+      </geometry>
+      <contact_coefficients mu="0" kp="1000.0" kd="1.0"/>
+    </collision>
   </link>
 
-  <link name="right_leg">
+  <link name="leg1">
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="1e-3" ixy="0" ixz="0" iyy="1e-3" iyz="0" izz="1e-3" />
+      <origin/>
+    </inertial>
+
     <visual>
+      <origin xyz="0 0 -.3" />
       <geometry>
-        <box size="0.6 0.1 0.2"/>
+        <box size=".20 .10 .8" />
       </geometry>
-      <origin rpy="0 1.57075 0" xyz="0 0 -0.3"/>
-      <material name="white"/>
+      <material name="white">
+        <color rgba="1 1 1 1"/>
+      </material>
     </visual>
+
+    <collision>
+      <origin xyz="0 0 -.3" />
+      <geometry>
+        <box size=".20 .10 .8" />
+      </geometry>
+      <contact_coefficients mu="0" kp="1000.0" kd="1.0"/>
+    </collision>
   </link>
 
-  <joint name="base_to_right_leg" type="fixed">
-    <parent link="base_link"/>
-    <child link="right_leg"/>
-    <origin xyz="0 -0.22 0.25"/>
+  <joint name="leg1connect" type="fixed">
+    <origin xyz="0 .30 0" />
+    <parent link="axis"/>
+    <child link="leg1"/>
   </joint>
 
-  <link name="right_base">
+  <link name="leg2">
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="1e-3" ixy="0" ixz="0" iyy="1e-3" iyz="0" izz="1e-3" />
+      <origin/>
+    </inertial>
+
     <visual>
+      <origin xyz="0 0 -.3" />
       <geometry>
-        <box size="0.4 0.1 0.1"/>
+        <box size=".20 .10 .8" />
       </geometry>
-      <material name="white"/>
+      <material name="white">
+        <color rgba="1 1 1 1"/>
+      </material>
     </visual>
+
+    <collision>
+      <origin xyz="0 0 -.3" />
+      <geometry>
+        <box size=".20 .10 .8" />
+      </geometry>
+      <contact_coefficients mu="0" kp="1000.0" kd="1.0"/>
+    </collision>
   </link>
 
-  <joint name="right_base_joint" type="fixed">
-    <parent link="right_leg"/>
-    <child link="right_base"/>
-    <origin xyz="0 0 -0.6"/>
+  <joint name="leg2connect" type="fixed">
+    <origin xyz="0 -.30 0" />
+    <parent link="axis"/>
+    <child link="leg2"/>
   </joint>
 
-  <link name="right_front_wheel">
-    <visual>
-      <origin rpy="1.57075 0 0" xyz="0 0 0"/>
-      <geometry>
-        <cylinder length="0.1" radius="0.035"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-  </link>
-  <joint name="right_front_wheel_joint" type="fixed">
-    <parent link="right_base"/>
-    <child link="right_front_wheel"/>
-    <origin rpy="0 0 0" xyz="0.133333333333 0 -0.085"/>
-  </joint>
+  <link name="body">
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="1e-3" ixy="0" ixz="0" iyy="1e-3" iyz="0" izz="1e-3" />
+      <origin/>
+    </inertial>
 
-  <link name="right_back_wheel">
     <visual>
-      <origin rpy="1.57075 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 -0.2" />
       <geometry>
-        <cylinder length="0.1" radius="0.035"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-  </link>
-  <joint name="right_back_wheel_joint" type="fixed">
-    <parent link="right_base"/>
-    <child link="right_back_wheel"/>
-    <origin rpy="0 0 0" xyz="-0.133333333333 0 -0.085"/>
-  </joint>
-
-  <link name="left_leg">
-    <visual>
-      <geometry>
-        <box size="0.6 0.1 0.2"/>
-      </geometry>
-      <origin rpy="0 1.57075 0" xyz="0 0 -0.3"/>
-      <material name="white"/>
-    </visual>
-  </link>
-
-  <joint name="base_to_left_leg" type="fixed">
-    <parent link="base_link"/>
-    <child link="left_leg"/>
-    <origin xyz="0 0.22 0.25"/>
-  </joint>
-
-  <link name="left_base">
-    <visual>
-      <geometry>
-        <box size="0.4 0.1 0.1"/>
+        <cylinder radius=".20" length=".6"/>
       </geometry>
       <material name="white"/>
     </visual>
-  </link>
 
-  <joint name="left_base_joint" type="fixed">
-    <parent link="left_leg"/>
-    <child link="left_base"/>
-    <origin xyz="0 0 -0.6"/>
-  </joint>
-
-  <link name="left_front_wheel">
-    <visual>
-      <origin rpy="1.57075 0 0" xyz="0 0 0"/>
+    <collision>
+      <origin xyz="0 0 0.2" />
       <geometry>
-        <cylinder length="0.1" radius="0.035"/>
+        <cylinder radius=".20" length=".6"/>
       </geometry>
-      <material name="black"/>
-    </visual>
-  </link>
-  <joint name="left_front_wheel_joint" type="fixed">
-    <parent link="left_base"/>
-    <child link="left_front_wheel"/>
-    <origin rpy="0 0 0" xyz="0.133333333333 0 -0.085"/>
-  </joint>
-
-  <link name="left_back_wheel">
-    <visual>
-      <origin rpy="1.57075 0 0" xyz="0 0 0"/>
-      <geometry>
-        <cylinder length="0.1" radius="0.035"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-  </link>
-  <joint name="left_back_wheel_joint" type="fixed">
-    <parent link="left_base"/>
-    <child link="left_back_wheel"/>
-    <origin rpy="0 0 0" xyz="-0.133333333333 0 -0.085"/>
-  </joint>
-
-  <joint name="gripper_extension" type="prismatic">
-    <parent link="base_link"/>
-    <child link="gripper_pole"/>
-    <limit effort="1000.0" lower="-0.38" upper="0" velocity="0.5"/>
-    <origin rpy="0 0 0" xyz="0.19 0 0.2"/>
-  </joint>
-
-  <link name="gripper_pole">
-    <visual>
-      <geometry>
-        <cylinder length="0.2" radius="0.01"/>
-      </geometry>
-      <origin rpy="0 1.57075 0 " xyz="0.1 0 0"/>
-    </visual>
+      <contact_coefficients mu="0" kp="1000.0" kd="1.0"/>
+    </collision>
   </link>
 
-  <joint name="left_gripper_joint" type="revolute">
-    <axis xyz="0 0 1"/>
-    <limit effort="1000.0" lower="0.0" upper="0.548" velocity="0.5"/>
-    <origin rpy="0 0 0" xyz="0.2 0.01 0"/>
-    <parent link="gripper_pole"/>
-    <child link="left_gripper"/>
+  <joint name="tilt" type="revolute">
+    <parent link="axis"/>
+    <child link="body"/>
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit upper="0" lower="-.5" effort="10" velocity="10" />
   </joint>
-
-  <link name="left_gripper">
-    <visual>
-      <origin rpy="0.0 0 0" xyz="0 0 0"/>
-      <geometry>
-        <mesh filename="package://robot_description/urdf/mesh/l_finger.dae"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="left_tip_joint" type="fixed">
-    <parent link="left_gripper"/>
-    <child link="left_tip"/>
-  </joint>
-
-  <link name="left_tip">
-    <visual>
-      <origin rpy="0.0 0 0" xyz="0.09137 0.00495 0"/>
-      <geometry>
-        <mesh filename="package://robot_description/urdf/mesh/l_finger_tip.dae"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="right_gripper_joint" type="revolute">
-    <axis xyz="0 0 1"/>
-    <limit effort="1000.0" lower="0.0" upper="0.548" velocity="0.5"/>
-    <origin rpy="0 0 0" xyz="0.2 -0.01 0"/>
-    <parent link="gripper_pole"/>
-    <child link="right_gripper"/>
-  </joint>
-
-  <link name="right_gripper">
-    <visual>
-      <origin rpy="-3.1415 0 0" xyz="0 0 0"/>
-      <geometry>
-        <mesh filename="package://robot_description/urdf/mesh/l_finger.dae"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="right_tip_joint" type="fixed">
-    <parent link="right_gripper"/>
-    <child link="right_tip"/>
-  </joint>
-
-  <link name="right_tip">
-    <visual>
-      <origin rpy="-3.1415 0 0" xyz="0.09137 0.00495 0"/>
-      <geometry>
-        <mesh filename="package://robot_description/urdf/mesh/l_finger_tip.dae"/>
-      </geometry>
-    </visual>
-  </link>
 
   <link name="head">
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="1e-3" ixy="0" ixz="0" iyy="1e-3" iyz="0" izz="1e-3" />
+      <origin/>
+    </inertial>
+
     <visual>
       <geometry>
-        <sphere radius="0.2"/>
+        <sphere radius=".4" />
       </geometry>
-      <material name="white"/>
+      <material name="white" />
     </visual>
+
+    <collision>
+      <origin/>
+      <geometry>
+        <sphere radius=".4" />
+      </geometry>
+      <contact_coefficients mu="0" kp="1000.0" kd="1.0"/>
+    </collision>
   </link>
 
-  <joint name="head_swivel" type="continuous">
-    <parent link="base_link"/>
+  <joint name="swivel" type="continuous">
+    <origin xyz="0 0 0.1" />
+    <axis xyz="0 0 1" />
+    <parent link="body"/>
     <child link="head"/>
-    <axis xyz="0 0 1"/>
-    <origin xyz="0 0 0.3"/>
+  </joint>
+
+  <link name="rod">
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="1e-3" ixy="0" ixz="0" iyy="1e-3" iyz="0" izz="1e-3" />
+      <origin/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 -.1" />
+      <geometry>
+        <cylinder radius=".02" length=".2" />
+      </geometry>
+      <material name="gray" />
+
+    </visual>
+
+    <collision>
+      <origin/>
+      <geometry>
+        <cylinder radius=".02" length=".2" />
+      </geometry>
+      <contact_coefficients mu="0" kp="1000.0" kd="1.0"/>
+    </collision>
+  </link>
+
+  <joint name="periscope" type="prismatic">
+    <origin xyz=".12 0 .15" />
+    <axis xyz="0 0 1" />
+    <limit upper="0" lower="-.5" effort="10" velocity="10" />
+    <parent link="head"/>
+    <child link="rod"/>
   </joint>
 
   <link name="box">
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="1e-3" ixy="0" ixz="0" iyy="1e-3" iyz="0" izz="1e-3" />
+      <origin/>
+    </inertial>
+
     <visual>
       <geometry>
-        <box size="0.08 0.08 0.08"/>
+        <box size=".05 .05 .05" />
       </geometry>
-      <material name="blue"/>
+      <material name="blue" >
+        <color rgba="0 0 1 1" />
+      </material>
     </visual>
+
+    <collision>
+      <origin/>
+      <geometry>
+        <box size=".05 .05 .05" />
+      </geometry>
+      <contact_coefficients mu="0" kp="1000.0" kd="1.0"/>
+    </collision>
   </link>
 
-  <joint name="tobox" type="fixed">
-    <parent link="head"/>
+  <joint name="boxconnect" type="fixed">
+    <origin xyz="0 0 0" />
+    <parent link="rod"/>
     <child link="box"/>
-    <origin xyz="0.1814 0 0.1414"/>
   </joint>
+
 </robot>

@@ -3,7 +3,7 @@
 
 #include <chrono>
 
-#include "rclcpp/node.hpp"
+#include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
 
 class PublisherNode : public rclcpp::Node
