@@ -24,11 +24,13 @@ void StatePublisher::publishState()
     geometry_msgs::msg::TransformStamped geoTfTsMsg;
     sensor_msgs::msg::JointState jointStateMsg;
 
-    jointStateMsg.header.stamp = this->get_clock()->now();
+    auto ts = this->get_clock()->now();
 
+    jointStateMsg.header.stamp = ts;
     jointStateMsg.name = {"tilt", "swivel", "periscope"};
     jointStateMsg.position = {tilt_, swivel_, height_};
 
+    geoTfTsMsg.header.stamp = ts;
     geoTfTsMsg.header.frame_id = "odom";                 // odom is the base coordinate system of tf2
     geoTfTsMsg.child_frame_id = "axis";                  // axis is the coordinate system of the robot
 
