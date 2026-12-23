@@ -1,6 +1,8 @@
 #include <chrono>
 #include <cmath>
+#include <fstream>
 
+#include <rclcpp/qos.hpp>
 #include <geometry_msgs/msg/quaternion.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
 #include <tf2_ros/transform_broadcaster.h>
@@ -14,9 +16,22 @@ using namespace std::chrono_literals;
 StatePublisher::StatePublisher() : rclcpp::Node("state_publisher")
 {
     this->jointPublisher_ = this->create_publisher<sensor_msgs::msg::JointState>("joint_states", 10);
+    this->urdfPublisher_ = this->create_publisher<std_msgs::msg::String>("robot_description", rclcpp::QoS(1).reliable().transient_local());
     this->tfBroadcaster_ = std::make_shared<tf2_ros::TransformBroadcaster>(this);
 
-    timer_ = this->create_wall_timer(33ms ,std::bind(&StatePublisher::publishState, this));
+    std::ifstream urdfFile("src/robot_description/urdf/r2d2.urdf");
+
+    if (!urdfFile.is_open())
+    {
+        RCLCPP_ERROR(this->get_logger(), "Failed to open URDF file");
+    }
+    else
+    {
+        this->urdf_ = std::string((std::istreambuf_iterator<char>(urdfFile)), std::istreambuf_iterator<char>());
+    }
+    urdfFile.close();
+
+    timer_ = this->create_wall_timer(17ms ,std::bind(&StatePublisher::publishState, this));
 }
 
 void StatePublisher::publishState()
@@ -62,4 +77,11 @@ void StatePublisher::publishState()
 
     this->jointPublisher_->publish(jointStateMsg);
     this->tfBroadcaster_->sendTransform(geoTfTsMsg);
+}
+
+void StatePublisher::publishUrdf()
+{
+    std_msgs::msg::String urdfMsg;
+    urdfMsg.data = this->urdf_;
+    this->urdfPublisher_->publish(urdfMsg);
 }

@@ -20,6 +20,7 @@ set(STATE_INCLUDE_DIR
 
 add_executable(state_publisher src/statePublisher.cpp)
 ament_target_dependencies(state_publisher
+  std_msgs
   geometry_msgs
   sensor_msgs
   tf2_ros

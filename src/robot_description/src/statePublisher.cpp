@@ -8,6 +8,7 @@ int main(int argc, char **argv)
 {
     rclcpp::init(argc, argv);
     auto node = std::make_shared<StatePublisher>();
+    node->publishUrdf();
     rclcpp::spin(node);
     rclcpp::shutdown();
 
